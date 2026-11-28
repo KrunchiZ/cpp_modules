@@ -6,7 +6,7 @@
 /*   By: kchiang <kchiang@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:28:21 by kchiang           #+#    #+#             */
-/*   Updated: 2026/11/28 20:05:59 by kchiang          ###   ########.fr       */
+/*   Updated: 2026/11/28 22:57:15 by kchiang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ public:
     ~PmergeMe();
     PmergeMe(const PmergeMe& other);
     PmergeMe& operator=(const PmergeMe& other);
+
+    T sort();
 
 private:
     T m_data;
