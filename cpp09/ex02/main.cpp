@@ -6,7 +6,7 @@
 /*   By: kchiang <kchiang@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:31:06 by kchiang           #+#    #+#             */
-/*   Updated: 2026/11/28 23:20:22 by kchiang          ###   ########.fr       */
+/*   Updated: 2026/11/30 01:37:39 by kchiang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include <iostream>
 #include <vector>
 #include <deque>
+#include <memory>
 #include <cstddef>
 #include <sstream>
 #include <sys/time.h>
@@ -22,21 +23,10 @@ namespace
 {
     std::ostream& operator<<(std::ostream& out, const std::vector<int>& arr)
     {
-        for (std::vector<int>::const_iterator it = arr.begin(); it != arr.end(); ++it)
+        for (std::size_t i = 0; i < arr.size(); ++i)
         {
-            out << *it;
-            if (std::next(it) != arr.end())
-                out << " ";
-        }
-        return (out);
-    }
-
-    std::ostream& operator<<(std::ostream& out, const std::deque<int>& arr)
-    {
-        for (std::deque<int>::const_iterator it = arr.begin(); it != arr.end(); ++it)
-        {
-            out << *it;
-            if (std::next(it) != arr.end())
+            out << arr[i];
+            if (i != arr.size() - 1)
                 out << " ";
         }
         return (out);
@@ -69,14 +59,14 @@ int	main(int argc, char* argv[])
     struct timeval start, end;
     std::cout << "Before:   " << vec_array << '\n';
 
-    PmergeMe<std::vector<int>> vec_pmergeme(vec_array);
+    PmergeMe<std::vector, int, std::allocator<int> > vec_pmergeme(vec_array);
     gettimeofday(&start, NULL);
     vec_array = vec_pmergeme.sort();
     gettimeofday(&end, NULL);
     vec_diff = (end.tv_sec - start.tv_sec) * 1000000
         + (end.tv_usec - start.tv_usec);
         
-    PmergeMe<std::deque<int>> deq_pmergeme(deq_array);
+    PmergeMe<std::deque, int, std::allocator<int> > deq_pmergeme(deq_array);
     gettimeofday(&start, NULL);
     deq_array = deq_pmergeme.sort();
     gettimeofday(&end, NULL);
@@ -84,7 +74,7 @@ int	main(int argc, char* argv[])
         + (end.tv_usec - start.tv_usec);
 
     std::cout << "After:    " << vec_array << '\n';
-    std::cout << "Time to process a range of 3000 elements with std::vecotr : "
+    std::cout << "Time to process a range of 3000 elements with std::vector : "
         << vec_diff << " us\n";
     std::cout << "Time to process a range of 3000 elements with std::deque  : "
         << deq_diff << " us\n";

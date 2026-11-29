@@ -2,7 +2,7 @@ CPP			= c++
 CPPFLAGS	= -Wall -Wextra -Werror -std=c++98 -MMD -MP
 
 NAME		= PmergeMe
-SRC			= main.cpp  PmergeMe.cpp
+SRC			= main.cpp
 
 OBJS_DIR	= build/
 
