@@ -6,7 +6,7 @@
 /*   By: kchiang <kchiang@student.42kl.edu.my>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 18:28:21 by kchiang           #+#    #+#             */
-/*   Updated: 2026/11/30 01:53:33 by kchiang          ###   ########.fr       */
+/*   Updated: 2026/12/04 12:17:30 by kchiang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ private:
         const Container<T, A>& m_container;
 
         IdxCompare() {}
-        IdxCompare operator=(const IdxCompare& other) {return (*this);};
+        IdxCompare operator=(const IdxCompare&) {return (*this);};
     };
 
     Container<T, A> m_data;
